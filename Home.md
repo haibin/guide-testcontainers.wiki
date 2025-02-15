@@ -21,3 +21,5 @@ $ curl http://localhost:9080/inventory/api/systems
 []
 ```
 
+![image](https://github.com/user-attachments/assets/6e80af42-1d7d-4951-9c42-2914a734f5d1)
+
