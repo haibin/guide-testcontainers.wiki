@@ -6,7 +6,7 @@ Start the DB.
 $ docker run --name postgres-container --rm -p 5432:5432 -d postgres-sample
 ```
 
-Start the app with `devc`, not `dev`.
+Start the app with `devc`, not `dev`. (Question: Why `dev` does not work??)
 
 ```
 $ mvn liberty:devc \
