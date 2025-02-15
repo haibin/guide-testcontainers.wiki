@@ -90,6 +90,8 @@ Start the app and DB containers.
 What is `inventoryContainer`?
 
 ```
+private static final String DB_HOST = "postgres";
+
 private static LibertyContainer inventoryContainer = new LibertyContainer(invImage, httpPort, httpsPort)
               .withEnv("DB_HOSTNAME", DB_HOST)
               .withNetwork(network)
