@@ -167,16 +167,35 @@ mvn -ntp clean verify
 
 ## App running locally (not in container)
 
+Start the DB.
+
 ```
 cd ../postgres
 docker build -t postgres-sample .
 docker run --name postgres-container -p 5432:5432 -d postgres-sample
+```
 
+Steps:
+* liberty:create
+* liberty:install-feature
+* liberty:deploy
+* liberty:start
+* failsafe:integration-test (Run the integration tests)
+* liberty:stop
+* failsafe:verify (Verify the test results)
+
+
+```
 cd ../finish
-mvn -ntp -Dhttp.keepAlive=false \
+mvn -ntp \
+    -Dhttp.keepAlive=false \
     -Dmaven.wagon.http.pool=false \
     -Dmaven.wagon.httpconnectionManager.ttlSeconds=120 \
-    -q clean compile test-compile liberty:create liberty:install-feature liberty:deploy
+    -q clean compile test-compile \
+    liberty:create \
+    liberty:install-feature \
+    liberty:deploy
+
 mvn -ntp liberty:start
 mvn -ntp -Dhttp.keepAlive=false \
     -Dmaven.wagon.http.pool=false \
