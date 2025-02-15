@@ -25,3 +25,42 @@ $ curl http://localhost:9080/inventory/api/systems
 
 ![image](https://github.com/user-attachments/assets/6e80af42-1d7d-4951-9c42-2914a734f5d1)
 
+server.xml
+
+```
+    <library id="postgresql-library">
+        <fileset dir="${shared.resource.dir}/" includes="*.jar" />
+    </library>
+
+    <dataSource id="DefaultDataSource" jndiName="jdbc/postgresql">
+        <jdbcDriver libraryRef="postgresql-library" />
+        <!-- tag::postgresProperties[] -->
+        <properties.postgresql databaseName="${db.database}"
+                               serverName="${db.hostname}"
+                               portNumber="${db.portnum}"
+                               user="${db.username}"
+                               password="${db.password}"/>
+        <!-- end::postgresProperties[] -->
+    </dataSource>
+```
+
+pom.xml
+
+```
+            <plugin>
+                <groupId>io.openliberty.tools</groupId>
+                <artifactId>liberty-maven-plugin</artifactId>
+                <configuration>
+                    <copyDependencies>
+                        <dependencyGroup>
+                            <location>${project.build.directory}/liberty/wlp/usr/shared/resources</location>
+                            <dependency>
+                                <groupId>org.postgresql</groupId>
+                                <artifactId>postgresql</artifactId>
+                            </dependency>
+                        </dependencyGroup>
+                    </copyDependencies>
+                </configuration>
+                <version>3.11.2</version>
+            </plugin>
+```
