@@ -139,3 +139,16 @@ COPY --chown=1001:0  --from=staging /work/postgresql-*.jar /opt/ol/wlp/usr/share
               .withNetworkAliases(DB_HOST)
               .withLogConsumer(new Slf4jLogConsumer(logger));
 ```
+
+## Rest client
+
+Note that it does not use the `@RegisterRestClient` annotation. It creates manually once (in `@BeforeAll`) as below.
+
+```
+    private static SystemResourceClient createRestClient(String urlPath) {
+        ClientBuilder builder = ResteasyClientBuilder.newBuilder();
+        ResteasyClient client = (ResteasyClient) builder.build();
+        ResteasyWebTarget target = client.target(UriBuilder.fromPath(urlPath));
+        return target.proxy(SystemResourceClient.class);
+    }
+```
