@@ -127,6 +127,10 @@ COPY --chown=1001:0  --from=staging /work/postgresql-*.jar /opt/ol/wlp/usr/share
 ## DB container
 
 ```
+    private static ImageFromDockerfile postgresImage
+        = new ImageFromDockerfile("postgres-sample")
+              .withDockerfile(Paths.get("../postgres/Dockerfile"));
+
     private static GenericContainer<?> postgresContainer = new GenericContainer<>(postgresImage)
               .withNetwork(network)
               .withExposedPorts(DB_PORT)
