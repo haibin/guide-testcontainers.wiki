@@ -209,3 +209,10 @@ Stop the DB.
 docker stop postgres-container
 docker rm postgres-container
 ```
+
+# Docker
+
+The `features.sh` script adds the requested XML snippets to enable Liberty features by using [featureUtility](https://openliberty.io/docs/latest/reference/command/featureUtility-commands.html). Because you’re starting with the kernel-slim image, which provides only the bare minimum server, the script reads your server.xml file to identify the required features and installs them into your Docker image.
+
+The `configure.sh` script adds the requested server configurations, applies any interim fixes, and populates caches to optimize the runtime.
+
