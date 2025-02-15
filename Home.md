@@ -8,6 +8,8 @@ $ docker run --name postgres-container --rm -p 5432:5432 -d postgres-sample
 
 Start the app with `devc`, not `dev`. (Question: Why `dev` does not work??)
 
+`devc` will start the app in a container and `dev` won't.
+
 ```
 $ mvn liberty:devc \
     -DcontainerRunOpts="-e DB_HOSTNAME=172.17.0.2" \
