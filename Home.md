@@ -85,6 +85,8 @@ Start the app and DB containers.
             inventoryContainer.start();
 ```
 
+What is `inventoryContainer`?
+
 ```
 private static LibertyContainer inventoryContainer = new LibertyContainer(invImage, httpPort, httpsPort)
               .withEnv("DB_HOSTNAME", DB_HOST)
@@ -93,4 +95,12 @@ private static LibertyContainer inventoryContainer = new LibertyContainer(invIma
               .withLogConsumer(
                 new Slf4jLogConsumer(LoggerFactory.getLogger(LibertyContainer.class))
               );
+```
+
+What is `invImage`?
+
+```
+    private static ImageFromDockerfile invImage =
+        new ImageFromDockerfile("inventory:1.0-SNAPSHOT")
+              .withDockerfile(Paths.get("./Dockerfile"));
 ```
