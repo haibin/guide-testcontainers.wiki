@@ -109,7 +109,7 @@ What is `invImage`?
               .withDockerfile(Paths.get("./Dockerfile"));
 ```
 
-Without the DB, usually the `Dockerfile` needs to copy the code and the config.
+Without the DB, usually the `Dockerfile` needs to copy the code (war file, not source code) and the config.
 
 ```
 COPY --chown=1001:0 src/main/liberty/config/ /config/
