@@ -1,4 +1,4 @@
-Welcome to the guide-testcontainers wiki!
+# How to run
 
 Start the DB.
 
@@ -20,6 +20,8 @@ Try it. Note that `inventory` is the context root.
 $ curl http://localhost:9080/inventory/api/systems
 []
 ```
+
+# DB
 
 ![image](https://github.com/user-attachments/assets/6e80af42-1d7d-4951-9c42-2914a734f5d1)
 
