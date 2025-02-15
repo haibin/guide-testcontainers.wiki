@@ -195,14 +195,17 @@ mvn -ntp \
     liberty:create \
     liberty:install-feature \
     liberty:deploy
-
 mvn -ntp liberty:start
 mvn -ntp -Dhttp.keepAlive=false \
     -Dmaven.wagon.http.pool=false \
     -Dmaven.wagon.httpconnectionManager.ttlSeconds=120 \
     failsafe:integration-test liberty:stop
 mvn -ntp failsafe:verify
+```
 
+Stop the DB.
+
+```
 docker stop postgres-container
 docker rm postgres-container
 ```
