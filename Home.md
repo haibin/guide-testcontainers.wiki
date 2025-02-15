@@ -86,7 +86,7 @@ Start the app and DB containers.
 ```
 
 ```
-    private static LibertyContainer inventoryContainer = new LibertyContainer(invImage, httpPort, httpsPort)
+private static LibertyContainer inventoryContainer = new LibertyContainer(invImage, httpPort, httpsPort)
               .withEnv("DB_HOSTNAME", DB_HOST)
               .withNetwork(network)
               .waitingFor(Wait.forHttp("/health/ready").forPort(httpPort))
