@@ -75,3 +75,12 @@ By default, we should see the `System.out.println` on the console.
 [INFO] === list contents
 [INFO] Running maven-resources-plugin:resources
 ```
+
+# Integration tests
+
+Start the app and DB containers.
+
+```
+            postgresContainer.start();
+            inventoryContainer.start();
+```
