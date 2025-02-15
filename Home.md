@@ -85,6 +85,8 @@ Start the app and DB containers.
             inventoryContainer.start();
 ```
 
+## App container
+
 What is `inventoryContainer`?
 
 ```
@@ -120,4 +122,14 @@ RUN mvn dependency:copy \
         -DoutputDirectory=/work
 
 COPY --chown=1001:0  --from=staging /work/postgresql-*.jar /opt/ol/wlp/usr/shared/resources/
+```
+
+## DB container
+
+```
+    private static GenericContainer<?> postgresContainer = new GenericContainer<>(postgresImage)
+              .withNetwork(network)
+              .withExposedPorts(DB_PORT)
+              .withNetworkAliases(DB_HOST)
+              .withLogConsumer(new Slf4jLogConsumer(logger));
 ```
