@@ -84,3 +84,13 @@ Start the app and DB containers.
             postgresContainer.start();
             inventoryContainer.start();
 ```
+
+```
+    private static LibertyContainer inventoryContainer = new LibertyContainer(invImage, httpPort, httpsPort)
+              .withEnv("DB_HOSTNAME", DB_HOST)
+              .withNetwork(network)
+              .waitingFor(Wait.forHttp("/health/ready").forPort(httpPort))
+              .withLogConsumer(
+                new Slf4jLogConsumer(LoggerFactory.getLogger(LibertyContainer.class))
+              );
+```
