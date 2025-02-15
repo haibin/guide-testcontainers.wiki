@@ -64,3 +64,14 @@ pom.xml
     <version>3.11.2</version>
 </plugin>
 ```
+
+# Debug
+
+By default, we should see the `System.out.println` on the console.
+
+```
+[INFO] [AUDIT   ] CWWKZ0003I: The application inventory updated in 0.299 seconds.
+[INFO] === list contents
+[INFO] === list contents
+[INFO] Running maven-resources-plugin:resources
+```
