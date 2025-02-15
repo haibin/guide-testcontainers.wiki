@@ -158,14 +158,14 @@ Note that it does not use the `@RegisterRestClient` annotation. It creates manua
 See `.github/workflows/test.yml` and `scripts/testApp.sh`
 
 
-## Use Testcontainers
+## App running in container (using Testcontainers)
 
 ```
 docker pull -q icr.io/appcafe/open-liberty:kernel-slim-java11-openj9-ubi
 mvn -ntp clean verify
 ```
 
-## Start the app locally
+## App running locally (not in container)
 
 ```
 cd ../postgres
