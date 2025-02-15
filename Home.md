@@ -13,3 +13,11 @@ $ mvn liberty:devc \
     -DcontainerRunOpts="-e DB_HOSTNAME=172.17.0.2" \
     -DserverStartTimeout=240
 ```
+
+Try it. Note that `inventory` is the context root.
+
+```
+$ curl http://localhost:9080/inventory/api/systems
+[]
+```
+
