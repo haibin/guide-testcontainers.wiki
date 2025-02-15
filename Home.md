@@ -104,3 +104,20 @@ What is `invImage`?
         new ImageFromDockerfile("inventory:1.0-SNAPSHOT")
               .withDockerfile(Paths.get("./Dockerfile"));
 ```
+
+Without the DB, usually the `Dockerfile` needs to copy the code and the config.
+
+```
+COPY --chown=1001:0 src/main/liberty/config/ /config/
+COPY --chown=1001:0 target/inventory.war /config/apps
+```
+
+With the DB, we will need to add the following.
+
+```
+RUN mvn dependency:copy \
+        -Dartifact=org.postgresql:postgresql:42.7.2 \
+        -DoutputDirectory=/work
+
+COPY --chown=1001:0  --from=staging /work/postgresql-*.jar /opt/ol/wlp/usr/shared/resources/
+```
