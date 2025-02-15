@@ -152,3 +152,7 @@ Note that it does not use the `@RegisterRestClient` annotation. It creates manua
         return target.proxy(SystemResourceClient.class);
     }
 ```
+
+# CI
+
+See `.github`
